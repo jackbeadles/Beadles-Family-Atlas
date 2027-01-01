@@ -80,10 +80,18 @@ def check_sources(data, people):
         require(set(refs.split()) <= docs.keys(), f"Missing citation on question {index}")
         for pid in ids:
             require(index in people[str(pid)]["issues"], f"Unlinked question {index}")
-    require(data["stories"].keys() | data["leads"].keys() == people.keys(),
-            "Story and research lead coverage differs from the profile list")
-    for pid, (_, _, *refs) in data["stories"].items():
-        require(refs and set(refs) <= docs.keys(), f"Missing story citation on {pid}")
+    stories, sketches, leads = data["stories"], data["sketches"], data["leads"]
+    require(sketches.keys() == leads.keys(), "Each tentative sketch needs its own research lead")
+    require(stories.keys().isdisjoint(sketches), "Profile has both a story and a tentative sketch")
+    require(stories.keys() | sketches.keys() == people.keys(), "Missing or extra profile narrative")
+    for pid, (title, text, *refs) in {**stories, **sketches}.items():
+        require(title.strip() and text.strip(), f"Empty narrative on {pid}")
+        if pid in sketches:
+            require(not refs and people[pid]["key"] and leads[pid].strip(),
+                    f"Invalid family file lead on {pid}")
+        else:
+            require(refs and set(refs) <= docs.keys(), f"Missing story citation on {pid}")
+            require(len(set(refs)) == len(refs), f"Repeated story citation on {pid}")
     for name, codes in data["routes"].items():
         require(set(codes) <= docs.keys(), f"Missing route source for {name}")
     for key in data["sheets"]:
@@ -100,6 +108,6 @@ if __name__ == "__main__":
     atlas = load_atlas()
     profiles = check_people(atlas)
     check_sources(atlas, profiles)
-    for key in ("ps", "links", "docs", "issues", "stories", "leads", "sheets", "imgs"):
+    for key in ("ps", "links", "docs", "issues", "stories", "sketches", "leads", "sheets", "imgs"):
         print(key, len(atlas[key]))
     print("Atlas consistency checks passed")
