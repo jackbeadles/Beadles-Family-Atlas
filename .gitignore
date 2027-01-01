@@ -1,0 +1,14 @@
+# Local research exports and scratch material
+*.ged
+*.gedcom
+*.gedzip
+*.zip
+/private/
+/backups/
+/Beadles-*.html
+/Beadles-Fieldbook.md
+/Beadles-Research.md
+
+# Local tooling
+__pycache__/
+.DS_Store
