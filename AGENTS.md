@@ -1,0 +1,28 @@
+# Beadles Family Atlas
+
+## One permanent site
+
+- Treat [jackbeadles/Beadles-Family-Atlas](https://github.com/jackbeadles/Beadles-Family-Atlas) and its latest `main` as the source of truth for the website. Check the remote URL, fetch, inspect the branch tip and working tree, and read any narrower instructions before editing. Preserve unrelated local edits.
+- Start incremental work on a feature branch based on the latest `origin/main`. Compare older exports or prototypes against the repository before carrying forward specific missing work. Never replace newer files with an old standalone build. Avoid unrelated rewrites or reformatting of large embedded data.
+- Keep root `index.html` as the entry point for the free, publicly viewable, read-only GitHub Pages site. Support project subpaths, desktop and mobile. Keep assets static, preserve existing offline behavior and avoid paid services, unnecessary dependencies, tracking or public edit tools.
+- Preserve existing research, verified information, citations, relationships, photographs, record images, attribution, design and functionality unless the owner requests changes. Keep private originals outside this public repository. Public changes must respect the privacy rules below.
+
+## Public and private information
+
+- Before staging anything, review living and possibly living relatives. Obtain explicit approval for the specific sensitive information before making it public. The owner approved retaining the existing presentation of living people in revision `006bd55`. That decision covers the existing version only. Check with the owner before adding or expanding sensitive material, even if a public record mentions it. Treat uncertain cases as private.
+- Protect the entire public artifact, including embedded JSON, alternate names, locations and coordinates, timelines, stories, citations, scans, photograph metadata, search indexes, filenames, comments and tests. Hiding fields in the interface is insufficient. Inspect links and cross-references for inadvertent disclosures.
+- Keep raw GEDCOM files, source ZIPs, private fieldbooks, unreviewed photos, identifying test fixtures and backups outside the public repository. Branches, commit messages, diffs and PRs may all be public. Do not include private details there. A new version does not erase earlier history.
+- If an exposure is found, notify the owner privately. Do not rewrite history, force-push, change visibility or change Pages settings without explicit authorization.
+
+## Genealogy and design
+
+- Check claims independently against historical records. Compare ages, dates, places, household members, relatives and spelling variants. A matching name, an imported tree, or copies of one source cannot prove identity. Ask focused questions when family knowledge could resolve a gap.
+- Cite each factual addition with a traceable source and locator when available. Distinguish records, family recollections, inferences, conflicts and unreviewed leads. Rate parent links individually and preserve unresolved alternatives. Do not infer parentage solely from a spouse in the household. Never merge uncertain identities or invent relatives, dates, occupations, routes or exact origins.
+- Keep the title “The Beadles Family”, the rustic atlas style, the fan without a compass, the green paternal and red maternal branches, complementary older-generation colors and readable contrast. Preserve the ability to extend the fan into a full circle for a second family later.
+- Maintain the interactive tree, supported-path filter, all-generation list, search, person profiles with Story, Family and Sources, timeline, playable Origins map, artifact viewer and research questions. Mark approximate locations and uncertain crossings. Distinguish multigenerational stops from an individual journey.
+
+## Tests and review
+
+- Inspect the diff, run `git diff --check` and run `python3 tests/check_atlas.py` from the repository root. Validate embedded data, unique identifiers, person links, relationship statuses, source references and images. Check that changes leave unrelated records and assets intact.
+- Serve locally from a parent directory under the project path. Test desktop and narrow mobile widths. Exercise the fan, keyboard selection, centering, zoom and filters, search, profile tabs, timelines, every Origins route and playback controls, gallery and research notes. Check for errors, overflow, broken links and unexpected network calls. Repeat privacy review on the actual files to be pushed.
+- Re-fetch before submitting. Integrate newer work carefully and retest if the base moved. Stage only intended files, use descriptive commits, push the feature branch and prepare a pull request into `main`. Report the tested commit, tests, uncertainties and any privacy limitations. Leave merging and deployment to the owner unless explicitly requested.
