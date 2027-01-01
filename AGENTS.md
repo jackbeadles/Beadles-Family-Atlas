@@ -27,4 +27,10 @@
 
 - Inspect the diff, run `git diff --check` and run `python3 tests/check_atlas.py` from the repository root. Validate embedded data, unique identifiers, person links, relationship statuses, source references and images. Check that changes leave unrelated records and assets intact.
 - Serve locally from a parent directory under the project path. Test desktop and narrow mobile widths. Exercise the fan, keyboard selection, centering, zoom and filters, search, profile tabs, timelines, every Origins route and playback controls, gallery and research notes. Check for errors, overflow, broken links and unexpected network calls. Repeat privacy review on the actual files to be pushed.
-- Re-fetch before submitting. Integrate newer work carefully and retest if the base moved. Stage only intended files, use descriptive commits, push the feature branch and prepare a pull request into `main`. Report the tested commit, tests, uncertainties and any privacy limitations. Leave merging and deployment to the owner unless explicitly requested.
+- Re-fetch before submitting. Integrate newer work carefully and retest if the base moved. Stage only intended files, use descriptive commits, push the feature branch and prepare a pull request into `main`.
+
+## Publishing requested revisions
+
+- The owner authorizes the full publishing process for atlas changes requested in their prompts. After testing and privacy review, merge the tested pull request into `main` without asking for routine approval. Honor instructions to preview, draft or hold a revision. This permission applies only to the requested edits and preserves the privacy rules above.
+- Confirm the pull request contains only the intended work and merge using the tested head SHA. Respect required reviews and checks. If the branch changes, review and retest before merging. Never bypass repository protections or automatically merge unrelated contributions.
+- Verify GitHub Pages serves the merged revision at [the permanent family link](https://jackbeadles.github.io/Beadles-Family-Atlas/). Return that link with the test and publication results, any uncertainties and privacy limitations. If blocked, distinguish what was committed, merged and verified live.
