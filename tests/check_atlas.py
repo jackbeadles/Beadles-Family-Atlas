@@ -29,7 +29,14 @@ def load_atlas():
 def check_people(data):
     people = {p["id"]: p for p in data["ps"]}
     require(len(people) == len(data["ps"]), "Duplicate person ID")
-    require("0" in people, "Missing initial focus")
+    start = data.get("start")
+    require(start in people, "Missing initial focus")
+    sides = people[start]["parents"]
+    require(len(sides) == 2 and all(sides) and len(set(sides)) == 2,
+            "The circle needs two distinct family sides")
+    for parent in sides:
+        link = data["links"].get(f"{start}|{parent}", {})
+        require(link.get("status") in (1, 2), "Both sides must appear in supported paths")
     sources = range(len(data["sources"]))
     docs = data["docs"]
     for pid, p in people.items():
