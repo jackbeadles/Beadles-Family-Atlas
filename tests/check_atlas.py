@@ -35,12 +35,14 @@ def check_people(data):
     for pid, p in people.items():
         require(len(p["parents"]) == 2, f"Invalid parent slots for {pid}")
         for key in ("parents", "siblings", "spouses"):
+            ids = [other for other in p.get(key, []) if other]
+            require(len(ids) == len(set(ids)), f"Repeated {key} link on {pid}")
             for other in p.get(key, []):
                 if key == "parents" and other == "":
                     continue
                 require(other in people and other != pid, f"Bad {key} reference on {pid}")
-                if key == "spouses":
-                    require(pid in people[other][key], f"One-way spouse link on {pid}")
+                if key in ("spouses", "siblings"):
+                    require(pid in people[other].get(key, []), f"One-way {key} link on {pid}")
         for code in p["docs"]:
             require(code in docs and int(pid) in docs[code]["ids"], f"Bad document link on {pid}")
         for index in p["issues"]:
@@ -66,7 +68,33 @@ def check_people(data):
         require(parent in people[child]["parents"] and parent in people, f"Stale link {edge}")
         require(link["status"] in range(5), f"Unknown evidence level on {edge}")
         require(set(link["docs"]) <= docs.keys(), f"Missing link citation on {edge}")
+        if link["status"] in (1, 2, 3):
+            require(link["docs"] and link["note"].strip(), f"Unsupported rating on {edge}")
     return people
+
+
+def check_households(data, people):
+    # A review covers the union of children across the adults, including half-siblings.
+    # The individual parent links are still the only source of parentage.
+    adults, children = set(), set()
+    for review in data["households"]:
+        parents, kids = set(review["parents"]), set(review["children"])
+        require(parents and parents <= people.keys(), f"Missing parent in {parents}")
+        require(kids and kids <= people.keys(), f"Missing child in {parents}")
+        require(len(kids) == len(review["children"]) and len(parents) == len(review["parents"]),
+                f"Duplicate household member in {parents}")
+        require(not (parents & kids or parents & adults or kids & children),
+                f"Overlapping household reviews for {parents}")
+        adults.update(parents)
+        children.update(kids)
+        linked = {pid for pid, p in people.items() if parents.intersection(p["parents"])}
+        require(linked == kids, f"Check children in {parents}: {linked ^ kids}")
+        refs = review["docs"]
+        require(review["note"].strip() and refs and set(refs) <= data["docs"].keys(),
+                f"Missing family evidence for {parents}")
+        for child in kids:
+            require(any(f"{child}|{parent}" in data["links"] for parent in parents),
+                    f"No rated link for {child} in {parents}")
 
 
 def check_sources(data, people):
@@ -107,6 +135,7 @@ def check_sources(data, people):
 if __name__ == "__main__":
     atlas = load_atlas()
     profiles = check_people(atlas)
+    check_households(atlas, profiles)
     check_sources(atlas, profiles)
     for key in ("ps", "links", "docs", "issues", "stories", "sketches", "leads", "sheets", "imgs"):
         print(key, len(atlas[key]))
